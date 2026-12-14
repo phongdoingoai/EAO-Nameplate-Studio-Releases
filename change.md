@@ -1,0 +1,23 @@
+# Lịch sử phiên bản — EAO-Nameplate-Studio
+
+## [Version 0.1.1] - 2026-12-15
+
+### Hoàn thiện ứng dụng Desktop (WP-1 tối ưu, WP-2, WP-3, WP-4)
+- **Tối ưu lõi dàn trang (WP-1 Perf):** Tăng tốc bộ giải bố cục font-metric xuống dưới 5 ms/100 bảng tên với kết quả chính xác từng bit.
+- **Nhập liệu Word/Excel & bảo mật (WP-2):** Hỗ trợ đọc `.docx`, `.doc` (kiểm tra giới hạn 20 MB trước COM), `.xlsx` (nhận diện ô tô màu vàng chủ đề/pastel), bảo vệ đường dẫn và lưu cấu hình nguyên tử.
+- **Giao diện Editorial Ledger v3 & Template Designer (WP-3):** Bảng chỉnh sửa trực tiếp tự co giãn chiều cao ô, xem trước Canvas thời gian thực theo font-metric chuẩn, và trình thiết kế mẫu nền linh hoạt (chế độ Sáng/Tối).
+- **Xuất PDF Vector thuần TypeScript & đóng gói Windows x64 (WP-4):** Xuất PDF vector sắc nét không lỗi glyph `.notdef`, lưu dữ liệu chuẩn hóa theo `userData`, đóng gói đồng thời bộ cài NSIS Setup và bản Portable kèm `checksums.txt`.
+
+### Mở rộng bộ font tiếng Việt offline & phông nền sạch không logo
+- **10 font tiếng Việt tích hợp offline:** Bổ sung đầy đủ bộ font tiêu chuẩn sự kiện và nhận diện ĐHBK TP.HCM (HCMUT) gồm `Google Sans Flex Bold`, `VL Bebas Neue`, `UTM Impact` và các font hiển thị/serif/sans-serif tiếng Việt đã qua kiểm định `check_fonts.mjs`.
+- **9 phông nền dựng sẵn sạch (zero-logo):** Cung cấp 9 mẫu nền độ phân giải cao không dính logo/watermark, bao gồm bộ nhận diện thương hiệu HCMUT và các chủ đề hội nghị hiện đại, sẵn sàng chèn logo hoặc in ấn trực tiếp.
+
+### Cập nhật tự động 1 chạm (Auto-Update) & tăng cường độ ổn định
+- **Tự động cập nhật qua GitHub Releases công khai:** Nâng cấp quy trình kiểm tra, tải về và cài đặt cập nhật 1 chạm trực tiếp trong ứng dụng; hỗ trợ cài đặt im lặng (silent NSIS) cho bản cài đặt và cơ chế thử lại an toàn (retry hardening) đối với bản Portable kèm kiểm tra toàn vẹn SHA-256 (`checksums.txt`) và `latest.yml`.
+
+## [Version 0.1.0] - 2026-12-14
+
+### Khởi tạo nền tảng (WP-1)
+- Khởi tạo monorepo TypeScript `EAO-Nameplate-Studio` (`@eao-nameplate/shared`, `@eao-nameplate/desktop`), cấu hình Vitest workspace và TypeScript strict mode.
+- Tích hợp tài sản mẫu chuẩn (`UTM-Impact.ttf`, nền sạch `default-bg.jpg` 1881×937 px, bộ font UI `Google Sans Flex` OFL-1.1) và cổng kiểm định toàn vẹn `tools/check_fonts.mjs`.
+- Xây dựng lõi `Shared Font-Metric Layout Engine` thuần TypeScript (`opentype.js` không phụ thuộc Node `Buffer`): chuẩn hóa Unicode NFC, ngắt dòng cân đối DP minimum-raggedness, và bộ giải bố cục tỷ lệ `70 : 55 : 55` với bước dòng `60.5 * s`, auto-shrink đồng bộ và phát hiện tràn khung `overflow_error`.
