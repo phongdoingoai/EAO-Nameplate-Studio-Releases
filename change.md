@@ -1,0 +1,62 @@
+# Lịch sử phiên bản — EAO-Nameplate-Studio
+
+## [Version 0.1.5] - 2026-12-16
+
+### Khắc phục Chế độ Tối (Dark Mode) & Đồng bộ Giao diện Toàn Ứng dụng
+- **Khắc phục triệt để lỗi hiển thị Chế độ Tối trên Studio Tạo Backdrop TV (`BackdropStudioPage`):** Chuẩn hóa 100% biến CSS ngữ nghĩa từ `tokens.css` thay thế các biến chưa định nghĩa và màu sáng cứng trên thanh tiêu đề, thanh bộ mẫu, 4 tab điều khiển, khung nhập liệu, hộp chọn `<select>`/`<option>`, thanh cuộn, pill trạng thái, cảnh báo và thanh xuất ảnh (`BackdropExportBar`).
+- **Đồng bộ tương phản Chế độ Tối trên toàn ứng dụng (`studio.css`, `primitives.css`):** Cân chỉnh độ tương phản `.es-art-badge` trong `studio.css`, đồng bộ `<option>`/`::placeholder` trong `primitives.css`, hoàn thiện đồng bộ nút chuyển chủ đề Sáng/Tối xuyên suốt các màn hình (`LauncherScreen`, `BackdropStudioPage`, `NameplateStudioPage`, `TemplateDesignerPage`, `SettingsPage`, `AboutModal`, `UpdateModal`), kèm kiểm soát CSS Invariants & kiểm thử UI tự động tránh tái diễn.
+
+## [Version 0.1.4] - 2026-12-16
+
+### Màn hình Khởi động Dual-Hub 3D & Cô lập 3 Không gian làm việc
+- **Dual-Hub 3D Launcher (`TẠO BACKDROP` & `TẠO BẢNG TÊN`):** Thiết kế mới màn hình khởi động tối giản với 2 thẻ công cụ 3D đẳng cự hiệu ứng kính mờ (Glassmorphism) và ánh sáng tương tác khi di chuột, cho phép chọn nhanh giữa studio thiết kế Backdrop TV và studio tạo Bảng tên sự kiện.
+- **Bảng màu kép (Dual Palette):** Hỗ trợ chuyển đổi mượt mà giữa nền Xanh Công nghệ (`Tech Blue`) và Khán phòng Ấm áp (`Warm Auditorium`) với tài sản nền 1920×1080 offline tích hợp sẵn.
+- **Cô lập nghiêm ngặt 3 màn hình & Nút `← Quay lại` bảo toàn trạng thái:** Tách biệt hoàn toàn DOM, CSS (`.launcher-*`, `.backdrop-*`) và phím tắt theo từng màn hình (`home` / `backdrop` / `nameplate`); nút `← Quay lại` cho phép chuyển đổi qua lại mà vẫn giữ nguyên toàn bộ dữ liệu Backdrop và danh sách đại biểu Bảng tên đang biên tập.
+
+### Studio Thiết kế Backdrop TV Full HD 1920×1080px (`BackdropStudioPage`)
+- **Canvas Full HD `1920×1080px` (tỷ lệ 16:9) & Nền linh hoạt:** Dùng chung một lõi dựng hình `renderBackdropToCanvas` giữa khung Xem trước trực tiếp và tệp xuất bản, hỗ trợ cả phông nền dựng sẵn (procedural) lẫn ảnh nền tùy chỉnh độ phân giải cao.
+- **Xử lý Logo thông minh & Chia tỷ lệ Iso-Perceptual-Area:** Tích hợp bộ tách nền logo an toàn vùng bên trong (bảo toàn chi tiết lõi trắng của logo như logo HCMUT), tự động cân bằng diện tích cảm nhận khi xếp nhiều logo kèm vạch phân cách `|` và huy hiệu góc dưới phải (`Corner Badges`).
+- **Typography 3 tầng tự co giãn hai chiều & 12 font Việt hóa offline:** Bổ sung `Plus Jakarta Sans` và `Lexend` (nâng tổng số lên 12 font tiếng Việt offline chuẩn Unicode NFC đã qua kiểm định `check_fonts.mjs`), tự động co giãn cỡ chữ hai chiều cho tiêu đề chính/phụ/chân trang không tràn khung, đi kèm 3 bộ preset phong cách dựng sẵn (lưu/nạp bền vững) và xuất ảnh `PNG` / `JPG` Full HD `1920×1080px` tức thì.
+
+## [Version 0.1.3] - 2026-12-15
+
+### Tự động cân bằng 4 lề đối xứng & Căn giữa chính xác theo biên mực thực
+- **Cân bằng 4 lề đối xứng mặc định (`32 pt`):** Nâng cấp lõi dàn trang với `resolveBalancedSafeBox` giúp tự động cân bằng khoảng cách 4 lề trên tờ in (`32 pt` mặc định) và tự động di trú (migrate) cấu hình lề cũ `{24, 38}` sang lề đối xứng mà không làm mất thiết lập người dùng.
+- **Căn giữa theo biên mực thực từng glyph (`measureLineVerticalInk`):** Tính toán tâm khối chữ theo hộp biên mực thực tế của từng glyph (hỗ trợ đầy đủ 10 font tiếng Việt cả định dạng TTF lẫn CFF OTF và cộng đúng nửa độ dày nét viền), đảm bảo đồng bộ chính xác 100% giữa khung Xem trước trực tiếp (Canvas) và tệp PDF xuất in.
+- **Ghép cặp lề tự động trong Trình thiết kế mẫu nền:** Tự động đồng bộ cặp lề `Trên ↔ Dưới` và `Trái ↔ Phải` khi tinh chỉnh lề trong `TemplateDesignerPage`, giữ khung nội dung luôn cân đối tuyệt đối.
+
+### Menu `Window → About` & Hộp thoại Giới thiệu (`AboutModal`) in-app
+- **Tối giản menu `Window` (`&Window` / `Alt+W`) còn 5 mục gọn gàng:** Tổ chức lại menu ứng dụng gốc với mục `About` mở trực tiếp hộp thoại `AboutModal` ngay trong ứng dụng.
+- **Hộp thoại `AboutModal` chuyên nghiệp (Sáng & Tối):** Hiển thị biểu tượng ứng dụng điều hành, badge phiên bản hiện tại, thẻ thông tin tác giả viền vàng đồng `TÁC GIẢ & ĐIỀU PHỐI VIÊN`, tự động thích ứng Giao diện Sáng & Tối và đồng bộ chuẩn thông tin `LegalCopyright` trên gói cài đặt Windows.
+
+## [Version 0.1.2] - 2026-12-15
+
+### Ghi nhận Tác giả / Nhà phát hành & Menu `Window`
+- **Thông tin Tác giả & Nhà phát hành chuẩn hóa:** Cập nhật metadata `author` / `CompanyName` / `Publisher` (`Vu Duc The - IAG Partnership Coordinator - EAO-HCMUT`) đồng bộ trên manifest gói cài đặt, PE `FileVersionInfo`, trình cài đặt NSIS, trang `Cài đặt` (`Tác giả`) và chú giải `SpatialDock`.
+- **Menu ứng dụng gốc `Window` (`&Window` / `Alt+W`):** Bổ sung menu `Window` với phím tắt `Alt+W`, hiển thị đầy đủ 2 dòng thông tin tác giả không bị cắt chữ (`Vu Duc The - Industry–Academia–Government (IAG) Partnership Coordinator` và `External Affairs Office, Ho Chi Minh City University of Technology (HCMUT)`) và mở hộp thoại `Thông tin Tác giả — EAO-Nameplate-Studio` khi nhấp vào một trong hai dòng.
+
+### Biểu tượng ứng dụng mới & Tài liệu Hướng dẫn Sử dụng PDF
+- **Biểu tượng ứng dụng điều hành (Executive Nameplate Icon):** Thiết kế lại `icon.png` (`512×512` px) và `icon.ico` 7 khung hình (`16, 24, 32, 48, 64, 128, 256` px) sắc nét cho thanh tiêu đề, thanh tác vụ và bộ cài Windows, kèm kiểm định toàn vẹn trong `tools/check_fonts.mjs`.
+- **Tài liệu Hướng dẫn Sử dụng chính thức (Tiếng Việt A4):** Phát hành kèm tài liệu PDF 13 trang (`docs/Huong_Dan_Su_Dung_EAO_Nameplate_Studio.pdf`) minh họa đầy đủ quy trình nhập liệu Word/Excel, biên tập bảng tên, thiết kế mẫu nền 9 phông sạch / 10 font Việt hóa, xuất PDF vector, chế độ Sáng/Tối và cập nhật tự động.
+
+## [Version 0.1.1] - 2026-12-15
+
+### Hoàn thiện ứng dụng Desktop (WP-1 tối ưu, WP-2, WP-3, WP-4)
+- **Tối ưu lõi dàn trang (WP-1 Perf):** Tăng tốc bộ giải bố cục font-metric xuống dưới 5 ms/100 bảng tên với kết quả chính xác từng bit.
+- **Nhập liệu Word/Excel & bảo mật (WP-2):** Hỗ trợ đọc `.docx`, `.doc` (kiểm tra giới hạn 20 MB trước COM), `.xlsx` (nhận diện ô tô màu vàng chủ đề/pastel), bảo vệ đường dẫn và lưu cấu hình nguyên tử.
+- **Giao diện Editorial Ledger v3 & Template Designer (WP-3):** Bảng chỉnh sửa trực tiếp tự co giãn chiều cao ô, xem trước Canvas thời gian thực theo font-metric chuẩn, và trình thiết kế mẫu nền linh hoạt (chế độ Sáng/Tối).
+- **Xuất PDF Vector thuần TypeScript & đóng gói Windows x64 (WP-4):** Xuất PDF vector sắc nét không lỗi glyph `.notdef`, lưu dữ liệu chuẩn hóa theo `userData`, đóng gói đồng thời bộ cài NSIS Setup và bản Portable kèm `checksums.txt`.
+
+### Mở rộng bộ font tiếng Việt offline & phông nền sạch không logo
+- **10 font tiếng Việt tích hợp offline:** Bổ sung đầy đủ bộ font tiêu chuẩn sự kiện và nhận diện ĐHBK TP.HCM (HCMUT) gồm `Google Sans Flex Bold`, `VL Bebas Neue`, `UTM Impact` và các font hiển thị/serif/sans-serif tiếng Việt đã qua kiểm định `check_fonts.mjs`.
+- **9 phông nền dựng sẵn sạch (zero-logo):** Cung cấp 9 mẫu nền độ phân giải cao không dính logo/watermark, bao gồm bộ nhận diện thương hiệu HCMUT và các chủ đề hội nghị hiện đại, sẵn sàng chèn logo hoặc in ấn trực tiếp.
+
+### Cập nhật tự động 1 chạm (Auto-Update) & tăng cường độ ổn định
+- **Tự động cập nhật qua GitHub Releases công khai:** Nâng cấp quy trình kiểm tra, tải về và cài đặt cập nhật 1 chạm trực tiếp trong ứng dụng; hỗ trợ cài đặt im lặng (silent NSIS) cho bản cài đặt và cơ chế thử lại an toàn (retry hardening) đối với bản Portable kèm kiểm tra toàn vẹn SHA-256 (`checksums.txt`) và `latest.yml`.
+
+## [Version 0.1.0] - 2026-12-14
+
+### Khởi tạo nền tảng (WP-1)
+- Khởi tạo monorepo TypeScript `EAO-Nameplate-Studio` (`@eao-nameplate/shared`, `@eao-nameplate/desktop`), cấu hình Vitest workspace và TypeScript strict mode.
+- Tích hợp tài sản mẫu chuẩn (`UTM-Impact.ttf`, nền sạch `default-bg.jpg` 1881×937 px, bộ font UI `Google Sans Flex` OFL-1.1) và cổng kiểm định toàn vẹn `tools/check_fonts.mjs`.
+- Xây dựng lõi `Shared Font-Metric Layout Engine` thuần TypeScript (`opentype.js` không phụ thuộc Node `Buffer`): chuẩn hóa Unicode NFC, ngắt dòng cân đối DP minimum-raggedness, và bộ giải bố cục tỷ lệ `70 : 55 : 55` với bước dòng `60.5 * s`, auto-shrink đồng bộ và phát hiện tràn khung `overflow_error`.
